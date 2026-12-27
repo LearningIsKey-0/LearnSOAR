@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050505"><meta name="description" content="EU SOAR Academy - your security automation learning cockpit">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css"><title>EU SOAR Academy</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">S</div><div><b>EU SOAR</b><small>ACADEMY</small></div></div>
+      <div class="side-label">LEARNING</div>
+      <button class="nav active" data-page="dashboard">◫ <span>Dashboard</span></button>
+      <button class="nav" data-page="lessons">▤ <span>Daily lessons</span></button>
+      <button class="nav" data-page="interview">⌁ <span>Interview lab</span></button>
+      <button class="nav" data-page="revision">↻ <span>Sunday revision</span></button>
+      <div class="side-label">CAREER</div>
+      <button class="nav" data-page="career">◎ <span>Career tracker</span></button>
+      <button class="nav" data-page="analytics">▥ <span>Analytics</span></button>
+      <div class="sidebar-bottom"><div class="streak"><span>🔥</span><div><b id="streak">0 day streak</b><small>Keep the momentum</small></div></div>
+      <button class="secondary" id="enableReminder" style="width:100%;margin-bottom:12px">Enable 18:30 reminder</button><small class="muted">EU SOAR ACADEMY · 2026</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div><span class="eyebrow">YOUR EUROPEAN SOAR CAREER PATH</span><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><span class="live-dot"></span><span class="muted">Learning mode</span><div class="avatar">S</div></div></header>
+      <section id="page-dashboard" class="page active">
+        <div class="welcome panel"><div><span class="eyebrow">WELCOME BACK</span><h2>Build skills. <em>Build your future.</em></h2><p>One focused lesson at a time, from fundamentals to production-grade SOAR engineering.</p><button class="primary" data-go="lessons">Continue learning <span>→</span></button></div><div class="welcome-orbit"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit-core">SOAR<br><small>ENGINEER</small></div></div></div>
+        <div class="stat-grid">
+          <div class="stat panel"><span>LESSONS COMPLETED</span><strong id="statLessons">0</strong><small>Keep progressing</small></div>
+          <div class="stat panel"><span>INTERVIEW SCORE</span><strong id="statScore">—</strong><small>Average assessment score</small></div>
+          <div class="stat panel"><span>LEARNING STREAK</span><strong id="statStreak">0 <i>days</i></strong><small>Consistency compounds</small></div>
+          <div class="stat panel"><span>WEEKLY PROGRESS</span><strong id="statWeek">0%</strong><small>Topics completed this week</small></div>
+        </div>
+        <div class="section-head"><div><span class="eyebrow">YOUR NEXT STEP</span><h3>Today's learning plan</h3></div><span class="pill" id="todayDate"></span></div>
+        <div id="todayCard" class="lesson-feature panel"></div>
+        <div class="two-col"><div class="panel"><div class="section-head"><div><span class="eyebrow">YOUR JOURNEY</span><h3>Learning roadmap</h3></div><button class="text-btn" data-go="lessons">View all →</button></div><div id="roadmapMini"></div></div>
+        <div class="panel"><div class="section-head"><div><span class="eyebrow">WEEKLY REVIEW</span><h3>Sunday revision</h3></div><span class="pill">Every Sunday</span></div><div id="revisionMini" class="revision-mini"></div></div></div>
+      </section>
+      <section id="page-lessons" class="page">
+        <div class="section-head"><div><span class="eyebrow">LEARN DEEPLY, NOT QUICKLY</span><h3>Daily lessons</h3><p class="muted">Detailed explanations, practical labs and a lesson-aware AI tutor.</p></div><span class="pill">Foundation → Advanced</span></div>
+        <div class="lesson-layout"><div class="panel lesson-list" id="lessonList"></div><article class="panel lesson-content" id="lessonContent"><div class="empty-state">Select a topic to start learning.</div></article></div>
+      </section>
+      <section id="page-interview" class="page">
+        <div class="section-head"><div><span class="eyebrow">PROVE YOUR UNDERSTANDING</span><h3>Interview lab</h3><p class="muted">Advanced, scenario-driven questions unlock when you complete a lesson.</p></div></div>
+        <div id="interviewContent" class="panel"></div>
+      </section>
+      <section id="page-revision" class="page">
+        <div class="section-head"><div><span class="eyebrow">RECALL. CONNECT. MASTER.</span><h3>Sunday revision</h3><p class="muted">A weekly review built from every topic you completed that week.</p></div><span class="pill">Sunday schedule</span></div>
+        <div id="revisionContent" class="panel"></div>
+      </section>
+      <section id="page-career" class="page">
+        <div class="section-head"><div><span class="eyebrow">EUROPE CAREER TRACK</span><h3>Career tracker</h3><p class="muted">Track the skills and milestones that move you towards a European SOAR Developer role.</p></div></div>
+        <div class="panel"><div class="career-header"><div><h3>SOAR Developer readiness</h3><p class="muted">Mark milestones as you build evidence of your skills.</p></div><strong id="careerPercent">0%</strong></div><div class="progress"><span id="careerBar"></span></div><div id="careerChecklist" class="career-list"></div></div>
+      </section>
+      <section id="page-analytics" class="page">
+        <div class="section-head"><div><span class="eyebrow">MEASURE YOUR CONSISTENCY</span><h3>Learning analytics</h3></div></div>
+        <div class="stat-grid"><div class="stat panel"><span>TOTAL STUDY SESSIONS</span><strong id="aSessions">0</strong></div><div class="stat panel"><span>QUIZZES ATTEMPTED</span><strong id="aQuizzes">0</strong></div><div class="stat panel"><span>QUESTIONS CORRECT</span><strong id="aCorrect">0</strong></div><div class="stat panel"><span>TOPICS MASTERED</span><strong id="aMastered">0</strong></div></div>
+        <div class="panel"><h3>Topic progress</h3><div id="analyticsTopics"></div></div>
+      </section>
+      <footer>EU SOAR ACADEMY <span>·</span> Learn with intent. Automate with confidence.</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="config.js"></script><script src="app.js"></script>
+</body></html>

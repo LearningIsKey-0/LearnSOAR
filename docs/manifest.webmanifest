@@ -1,0 +1,17 @@
+{
+  "name": "EU SOAR Academy",
+  "short_name": "SOAR Academy",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "description": "Learn SOAR engineering for your European career.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
