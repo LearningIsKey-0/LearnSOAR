@@ -1,1 +1,0 @@
-window.SOAR_CONFIG = { apiBase: "" };
